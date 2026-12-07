@@ -321,6 +321,14 @@ form.inline {
   text-decoration: none;
   color: var(--text);
 }
+.nav a[aria-current="page"] {
+  color: var(--text);
+  background: var(--hover);
+}
+.nav .sign-out {
+  display: inline-flex;
+  align-items: center;
+}
 .nav .who {
   color: var(--muted);
   font-size: 13px;
@@ -1230,14 +1238,108 @@ main:has(.voter) {
   justify-self: end;
   white-space: nowrap;
 }
-.legend-swipe {
-  font-size: 12px;
+/* The three verdicts as cards; gesture and key in the same rows of each. */
+.help-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.help-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.help-card-text {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.help-card-text .muted {
+  font-size: 13px;
+}
+.help-card-how {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+.help-card-how > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+.help-card-how dt {
+  color: var(--muted);
+}
+.help-card-how dd {
+  margin: 0;
   font-weight: 560;
   color: var(--secondary);
-  background: var(--surface);
+  white-space: nowrap;
+}
+/* Comment, back and forward, and the rules: open on demand. */
+.help-section {
+  margin-top: 10px;
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 1px 8px;
+  border-radius: 12px;
+}
+.help-section summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.help-section summary::-webkit-details-marker {
+  display: none;
+}
+.help-section summary::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 2px 1px;
+  border-right: 1.6px solid var(--muted);
+  border-bottom: 1.6px solid var(--muted);
+  rotate: -45deg;
+  transition: rotate 0.15s var(--ease-out);
+}
+.help-section[open] summary::before {
+  rotate: 45deg;
+}
+.help-section summary:hover {
+  background: var(--hover);
+}
+.help-section[open] summary {
+  border-radius: 12px 12px 0 0;
+}
+.help-section > :not(summary) {
+  margin-inline: 14px;
+}
+.help-section > :last-child {
+  margin-bottom: 12px;
+}
+.help-section .legend-row:first-child {
+  border-top: 1px solid var(--border);
+}
+.help-mine {
+  margin: 12px 0 0;
 }
 .help-more {
   margin: 8px 0 0;
@@ -1381,6 +1483,43 @@ main:has(.voter) {
 }
 .lightbox .dialog-head {
   margin-bottom: 8px;
+}
+/* Title on one line, the variant under it; on phones icon buttons. */
+.lightbox-title {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.lightbox-title h2 {
+  overflow: hidden;
+  font-size: 17px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lightbox-title .small {
+  line-height: 1.3;
+}
+.lightbox-x {
+  display: none;
+}
+@media (max-width: 600px) {
+  .lightbox {
+    padding: 10px 12px 12px;
+  }
+  .lightbox-label {
+    display: none;
+  }
+  .lightbox-x {
+    display: inline;
+  }
+  .lightbox-head .button {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+  .lightbox-title h2 {
+    font-size: 16px;
+  }
 }
 .lightbox-image {
   overflow: auto;
@@ -1555,6 +1694,7 @@ main:has(.voter) {
 @media (hover: none) {
   .act-label kbd,
   .legend-how kbd,
+  .help-card-how .help-card-key,
   .help-keys {
     display: none;
   }
@@ -1594,12 +1734,15 @@ main:has(.voter) {
     letter-spacing: -0.03em;
   }
   .nav {
-    gap: 0;
+    gap: 4px;
   }
   .nav a,
   .nav button {
-    padding: 7px 7px;
+    padding: 6px 9px;
     font-size: 14px;
+  }
+  .nav .sign-out {
+    padding: 6px 7px;
   }
   .nav .long {
     display: none;
@@ -1722,6 +1865,40 @@ main:has(.voter) {
     width: 88px;
     height: 84px;
   }
+  .help-cards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .help-card {
+    grid-template-columns: 32px minmax(0, 1fr) 96px;
+    grid-template-rows: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .help-card .legend-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .help-card-how {
+    padding: 0 0 0 10px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    align-self: stretch;
+    align-content: center;
+  }
+  .help-card-how dt {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .help-card-how > div {
+    display: grid;
+    justify-content: start;
+    gap: 0;
+  }
   .legend-row {
     grid-template-columns: 32px 1fr;
     gap: 4px 10px;
@@ -1733,6 +1910,25 @@ main:has(.voter) {
   .legend-how {
     grid-column: 2;
     justify-self: start;
+  }
+  /* My votes: the verdict tabs in one swipeable row, the two selects side by side, search below. */
+  .mine-filters .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding: 2px 16px;
+    scrollbar-width: none;
+  }
+  .mine-filters .tab {
+    flex: none;
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .filter-row .field.grow {
+    grid-column: 1 / -1;
   }
   .vote-item {
     gap: 10px;

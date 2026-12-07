@@ -744,16 +744,23 @@ export function Voter(props: Props) {
       <dialog ref={imageDialog} className="dialog lightbox" aria-label={card ? card.title : t("Bild", "Image")}>
         {card && (
           <>
-            <div className="dialog-head">
-              <h2>
-                {card.title} <span className="muted small">{variantLabel(t, card.variant)}</span>
-              </h2>
-              <a className="button small ghost" href={card.image} target="_blank" rel="noopener noreferrer">
-                {t("In neuem Tab", "New tab")}
+            <div className="dialog-head lightbox-head">
+              <div className="lightbox-title">
+                <h2>{card.title}</h2>
+                <span className="muted small">{variantLabel(t, card.variant)}</span>
+              </div>
+              <a className="button small ghost" href={card.image} target="_blank" rel="noopener noreferrer" aria-label={t("In neuem Tab öffnen", "Open in a new tab")}>
+                <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 3h4v4M13 3 7.5 8.5M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" />
+                </svg>
+                <span className="lightbox-label">{t("In neuem Tab", "New tab")}</span>
               </a>
               <form method="dialog">
-                <button className="button small" autoFocus>
-                  {t("Schließen", "Close")}
+                <button className="button small" autoFocus aria-label={t("Schließen", "Close")}>
+                  <span className="lightbox-label">{t("Schließen", "Close")}</span>
+                  <span className="lightbox-x" aria-hidden="true">
+                    ✕
+                  </span>
                 </button>
               </form>
             </div>

@@ -46,9 +46,13 @@ test("vote with keys, buttons and a swipe; comment draft; back; my votes; admin 
   const guide = page.getByRole("dialog", { name: "How it works" });
   await expect(guide).toBeVisible();
   await expect(guide.getByRole("heading", { name: "The buttons" })).toBeVisible();
+  await expect(guide.getByRole("button", { name: "Let's go" })).toBeFocused();
+  // The three verdicts up front; the rest opens on demand.
+  await expect(guide.locator(".help-card")).toHaveCount(3);
+  await expect(guide.getByText("The maintainer sees your votes and comments together with your GitHub name.")).toBeHidden();
+  await guide.getByText("Good to know", { exact: true }).click();
   await expect(guide.getByText("The maintainer sees your votes and comments together with your GitHub name.")).toBeVisible();
   await expect(guide.getByRole("link", { name: "My votes" })).toBeVisible();
-  await expect(guide.getByRole("button", { name: "Let's go" })).toBeFocused();
   await guide.getByRole("button", { name: "Let's go" }).click();
   await expect(guide).toBeHidden();
   // Not again after closing.
@@ -338,7 +342,9 @@ test("on a phone: guide once, labels instead of key caps, no overflow", async ({
   await page.goto("/");
   const guide = page.getByRole("dialog", { name: "So funktioniert's" });
   await expect(guide).toBeVisible();
-  await expect(guide.getByText("nach rechts wischen")).toBeVisible();
+  // The gesture per verdict card; no key caps on a touch screen.
+  await expect(guide.locator(".help-card").first().getByText("nach rechts", { exact: true })).toBeVisible();
+  await expect(guide.locator(".help-card kbd").first()).toBeHidden();
   await page.keyboard.press("Escape");
   await expect(guide).toBeHidden();
   const actions = page.getByRole("group", { name: "Bewertung" });

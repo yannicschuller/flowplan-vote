@@ -10,6 +10,7 @@ const LANGUAGES: { locale: Locale; short: string; name: string }[] = [
 
 export async function SiteHeader() {
   const [{ t, locale }, user, back] = await Promise.all([pageT(), pageUser(), pageBack()]);
+  const here = back.split("?")[0];
   return (
     <header className="site-header">
       <div className="bar">
@@ -21,8 +22,10 @@ export async function SiteHeader() {
         <nav className="nav" aria-label={t("Hauptnavigation", "Main navigation")}>
           {user?.allowed && (
             <>
-              <Link href="/">{t("Bewerten", "Vote")}</Link>
-              <Link href="/mine">
+              <Link href="/" aria-current={here === "/" ? "page" : undefined}>
+                {t("Bewerten", "Vote")}
+              </Link>
+              <Link href="/mine" aria-current={here === "/mine" ? "page" : undefined}>
                 <span className="long">{t("Meine Bewertungen", "My votes")}</span>
                 <span className="short">{t("Meine", "Mine")}</span>
               </Link>
@@ -30,8 +33,13 @@ export async function SiteHeader() {
           )}
           {user ? (
             <form className="inline" method="post" action="/api/auth/logout">
-              <button type="submit" title={`${t("Abmelden", "Sign out")} (${user.login})`}>
-                {t("Abmelden", "Sign out")}
+              <button type="submit" className="sign-out" aria-label={t("Abmelden", "Sign out")} title={`${t("Abmelden", "Sign out")} (${user.login})`}>
+                <span className="long">{t("Abmelden", "Sign out")}</span>
+                {/* Phones: just the icon, so the header keeps room to breathe. */}
+                <svg className="short" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M8 4H5.5A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" />
+                  <path d="M12 6.5 15.5 10 12 13.5M15.5 10H8" />
+                </svg>
               </button>
             </form>
           ) : (

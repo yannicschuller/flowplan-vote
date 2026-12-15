@@ -97,62 +97,64 @@ export function VoterHelp({ dialogRef }: { dialogRef: RefObject<HTMLDialogElemen
           </HelpCard>
         </ul>
 
-        <details className="help-section">
-          <summary>{t("Kommentar, Zurück und Vor", "Comment, back and forward")}</summary>
-          <ul className="legend">
-            <LegendRow kind="comment" icon={<CommentIcon />} name={t("Kommentar", "Comment")} keyCap="C">
-              {t(
-                "Schreib kurz, was dir auffällt – er gehört zu dieser Karte und wird mit deiner Bewertung gespeichert, auch wenn du das Feld schließt (ein Punkt am Knopf zeigt den Entwurf). Schon bewertet? Unter den Knöpfen steht „Kommentar nachtragen“.",
-                "Write briefly what you notice – it belongs to this card and is saved with your vote, even if you close the field (a dot on the button shows the draft). Already voted? Use “Add a comment” under the buttons.",
-              )}
-            </LegendRow>
-            <LegendRow kind="back" icon={<BackIcon />} name={t("Zurück", "Back")} keyCap="← Z">
-              {t(
-                "Zeigt die vorige Karte wieder, mit deiner Bewertung und deinem Kommentar – mehrmals drücken geht weiter zurück. Deine Bewertung bleibt gespeichert, bis du die Karte neu bewertest.",
-                "Shows the previous card again, with your vote and comment – press again to go further back. Your vote stays saved until you vote on the card again.",
-              )}
-            </LegendRow>
-            <LegendRow kind="forward" icon={<ForwardIcon />} name={t("Vor", "Forward")} keyCap="⇧→ X">
-              {t(
-                "Nur nach „Zurück“: geht wieder vor, deine Bewertung bleibt, wie sie ist. Hast du den Kommentar geändert, wird er mit derselben Bewertung gespeichert.",
-                "Only after “Back”: moves forward again and leaves your vote as it is. If you changed the comment, it is saved with the same vote.",
-              )}
-            </LegendRow>
-          </ul>
-          <p className="help-more muted small">
-            <span className="help-keys">
-              <kbd>Enter</kbd> {t("oder Doppelklick: ganzes Bild", "or double-click: full image")} · <kbd>?</kbd> {t("diese Hilfe", "this help")} · <kbd>Esc</kbd>{" "}
-              {t("schließt", "closes")}
-            </span>
-            <span className="help-touch">
-              <ZoomIcon /> {t("unten rechts im Bild öffnet es in voller Größe.", "at the bottom right of the image opens it full size.")}
-            </span>
-          </p>
-        </details>
+        <div className="help-sections">
+          <details className="help-section">
+            <summary>{t("Kommentar, Zurück und Vor", "Comment, back and forward")}</summary>
+            <ul className="legend">
+              <LegendRow kind="comment" icon={<CommentIcon />} name={t("Kommentar", "Comment")} keyCap="C">
+                {t(
+                  "Schreib kurz, was dir auffällt – er gehört zu dieser Karte und wird mit deiner Bewertung gespeichert, auch wenn du das Feld schließt (ein Punkt am Knopf zeigt den Entwurf). Schon bewertet? Unter den Knöpfen steht „Kommentar nachtragen“.",
+                  "Write briefly what you notice – it belongs to this card and is saved with your vote, even if you close the field (a dot on the button shows the draft). Already voted? Use “Add a comment” under the buttons.",
+                )}
+              </LegendRow>
+              <LegendRow kind="back" icon={<BackIcon />} name={t("Zurück", "Back")} keyCap="← Z">
+                {t(
+                  "Zeigt die vorige Karte wieder, mit deiner Bewertung und deinem Kommentar – mehrmals drücken geht weiter zurück. Deine Bewertung bleibt gespeichert, bis du die Karte neu bewertest.",
+                  "Shows the previous card again, with your vote and comment – press again to go further back. Your vote stays saved until you vote on the card again.",
+                )}
+              </LegendRow>
+              <LegendRow kind="forward" icon={<ForwardIcon />} name={t("Vor", "Forward")} keyCap="⇧→ X">
+                {t(
+                  "Nur nach „Zurück“: geht wieder vor, deine Bewertung bleibt, wie sie ist. Hast du den Kommentar geändert, wird er mit derselben Bewertung gespeichert.",
+                  "Only after “Back”: moves forward again and leaves your vote as it is. If you changed the comment, it is saved with the same vote.",
+                )}
+              </LegendRow>
+            </ul>
+            <p className="help-more muted small">
+              <span className="help-keys">
+                <kbd>Enter</kbd> {t("oder Doppelklick: ganzes Bild", "or double-click: full image")} · <kbd>?</kbd> {t("diese Hilfe", "this help")} · <kbd>Esc</kbd>{" "}
+                {t("schließt", "closes")}
+              </span>
+              <span className="help-touch">
+                <ZoomIcon /> {t("unten rechts im Bild öffnet es in voller Größe.", "at the bottom right of the image opens it full size.")}
+              </span>
+            </p>
+          </details>
 
-        <details className="help-section">
-          <summary>{t("Gut zu wissen", "Good to know")}</summary>
-          <ul className="help-rules">
-            <li>
-              {t(
-                "Bewertet wird das Bild, nicht die Szene: Ändert sich ein Bildschirm in einer neuen Galerie, kommt er wieder in deinen Stapel – markiert mit „Geändert“.",
-                "You vote on the image, not the scene: when a screen changes in a new gallery, it comes back into your deck – marked “Changed”.",
-              )}
-            </li>
-            <li>
-              {t(
-                "Deine Bewertungen und Kommentare sieht der Maintainer zusammen mit deinem GitHub-Namen.",
-                "The maintainer sees your votes and comments together with your GitHub name.",
-              )}
-            </li>
-            <li>
-              {t(
-                "Der Maintainer kann eine Bewertung zurücksetzen: Sie zählt dann nicht mehr, und das Bild kommt wieder in deinen Stapel – markiert mit „Deine frühere Stimme wurde zurückgesetzt“.",
-                "The maintainer can reset a vote: it no longer counts and the image comes back into your deck – marked “Your earlier vote was reset”.",
-              )}
-            </li>
-          </ul>
-        </details>
+          <details className="help-section">
+            <summary>{t("Gut zu wissen", "Good to know")}</summary>
+            <ul className="help-rules">
+              <li>
+                {t(
+                  "Bewertet wird das Bild, nicht die Szene: Ändert sich ein Bildschirm in einer neuen Galerie, kommt er wieder in deinen Stapel – markiert mit „Geändert“.",
+                  "You vote on the image, not the scene: when a screen changes in a new gallery, it comes back into your deck – marked “Changed”.",
+                )}
+              </li>
+              <li>
+                {t(
+                  "Deine Bewertungen und Kommentare sieht der Maintainer zusammen mit deinem GitHub-Namen.",
+                  "The maintainer sees your votes and comments together with your GitHub name.",
+                )}
+              </li>
+              <li>
+                {t(
+                  "Der Maintainer kann eine Bewertung zurücksetzen: Sie zählt dann nicht mehr, und das Bild kommt wieder in deinen Stapel – markiert mit „Deine frühere Stimme wurde zurückgesetzt“.",
+                  "The maintainer can reset a vote: it no longer counts and the image comes back into your deck – marked “Your earlier vote was reset”.",
+                )}
+              </li>
+            </ul>
+          </details>
+        </div>
         <p className="help-mine muted small">
           {t("Alles, was du bewertet hast, findest du unter ", "Everything you voted on is under ")}
           <Link href="/mine">{t("Meine Bewertungen", "My votes")}</Link>

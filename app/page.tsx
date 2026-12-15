@@ -6,6 +6,7 @@ import { deck, progress } from "@/lib/votes";
 import { config } from "@/lib/config";
 import { formatDate } from "@/lib/i18n";
 import { Voter } from "@/components/voter";
+import { SingleCard } from "@/components/single-card";
 
 export const dynamic = "force-dynamic";
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -17,7 +18,7 @@ export default async function Home({ searchParams }: Props) {
   const g = await galleryOrNull();
   if (!g)
     return (
-      <div className="signin card">
+      <SingleCard>
         <h1>{t("Galerie nicht erreichbar", "Gallery not reachable")}</h1>
         <p className="lede">
           {t(
@@ -28,7 +29,7 @@ export default async function Home({ searchParams }: Props) {
         <Link className="button primary" href="/">
           {t("Neu laden", "Reload")}
         </Link>
-      </div>
+      </SingleCard>
     );
   const param = (name: string, max: number) => (typeof sp[name] === "string" ? (sp[name] as string).slice(0, max) : "");
   const group = g.groups.includes(param("group", 100)) ? param("group", 100) : "";

@@ -237,7 +237,7 @@ function VoteItem({ vote, timeZone, send }: { vote: MyVote; timeZone: string; se
             ))}
           </div>
           {!editing && (
-            <button type="button" className="button small ghost" onClick={() => setEditing(true)}>
+            <button type="button" className="button small ghost edit-comment" onClick={() => setEditing(true)}>
               {vote.comment ? t("Kommentar bearbeiten", "Edit comment") : t("Kommentar hinzufügen", "Add comment")}
             </button>
           )}

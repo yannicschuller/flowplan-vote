@@ -6,6 +6,7 @@ import { safeNext } from "@/lib/http";
 import { errorMessage } from "@/lib/notices";
 import { GitHubIcon } from "@/components/github-button";
 import { BrandMark } from "@/components/brand-mark";
+import { SingleCard } from "@/components/single-card";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,9 +25,11 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
   const nobody = config.allowedLogins().size === 0;
   const minDays = config.minAccountAgeDays();
   return (
-    <div className="signin card">
-      <BrandMark size={44} />
-      <h1>{t("Galerie bewerten", "Vote on the gallery")}</h1>
+    <SingleCard>
+      <BrandMark size={48} />
+      <h1>
+        {t("Galerie", "Vote on the")} <em>{t("bewerten", "gallery")}</em>
+      </h1>
       <p className="lede">
         {t(
           "Wisch dich durch die nächtliche UI-Galerie von Flowplan: 👍, 👎 oder überspringen, wenn du magst mit kurzem Kommentar. Die 👎 werden zu Aufgaben fürs nächste Design-Review.",
@@ -89,7 +92,7 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
       ) : (
         <p className="notice warn">{errorMessage("github_off", t)}</p>
       )}
-      <p className="muted small">
+      <p className="muted small fine-print">
         {open
           ? t(
               `Jedes GitHub-Konto kann bewerten${minDays > 0 ? `, das mindestens ${minDays} Tage alt ist` : ""}. Wir speichern nur Login und Namen; ein Cookie hält dich 30 Tage angemeldet. Keine Tracker.`,
@@ -100,6 +103,6 @@ export default async function Login({ searchParams }: { searchParams: Promise<Re
               "Only enabled GitHub accounts can vote. We only read your login and name; a cookie keeps you signed in for 30 days. No trackers.",
             )}
       </p>
-    </div>
+    </SingleCard>
   );
 }

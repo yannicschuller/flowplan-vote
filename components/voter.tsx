@@ -24,6 +24,7 @@ import Link from "next/link";
 import { useT } from "./i18n";
 import { BackIcon, CommentIcon, DeviceIcon, FilterIcon, ForwardIcon, SkipIcon, ZoomIcon } from "./vote-icons";
 import { VoterHelp } from "./voter-help";
+import { Symbol3D } from "./symbol";
 import { VoteQueue, imageKey, type QueueState } from "./vote-queue";
 import { variantLabel, variantParts, verdictLabel } from "@/lib/labels";
 import { errorMessage } from "@/lib/notices";
@@ -627,9 +628,7 @@ export function Voter(props: Props) {
             .reverse()
         ) : (
           <div className="done-state">
-            <div className="done-mark" aria-hidden="true">
-              ✓
-            </div>
+            <Symbol3D name="star" size={80} className="done-mark" />
             <h2>{filter.group || filter.variant ? t("In diesem Filter ist alles bewertet", "Everything in this filter is voted on") : t("Alles bewertet – die nächste Galerie kommt heute Nacht", "All done – the next gallery arrives tonight")}</h2>
             <p className="muted">
               {history.length

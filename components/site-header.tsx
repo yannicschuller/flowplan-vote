@@ -16,7 +16,7 @@ export async function SiteHeader() {
       <div className="bar">
         <Link href="/" className="brand" aria-label={t("Flowplan Vote – bewerten", "Flowplan Vote – vote")}>
           <BrandMark />
-          <span className="brand-name">Flowplan</span>
+          <span className="brand-name">flowplan</span>
           <small>Vote</small>
         </Link>
         {user?.allowed && (

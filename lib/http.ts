@@ -143,9 +143,13 @@ export function int(v: unknown) {
   return Number.isSafeInteger(n) ? n : null;
 }
 
-// Only paths of this site (no open redirects).
+// Only paths of this site (no open redirects). Browsers drop tabs and
+// newlines from a Location before parsing it and read a backslash as a slash,
+// so "/\t/evil.example" would become "//evil.example": any ASCII control
+// character or backslash anywhere rejects the value.
 export function safeNext(next: unknown, fallback = "/") {
   if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\") || next.length > 500) return fallback;
+  if (/[\u0000-\u001f\u007f\\]/.test(next)) return fallback;
   return next;
 }
 // Adds ?key=value to a path of this site (for the result of a form).

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { BASE, allow, body, req, setup, signIn } from "./helpers";
 import { startGitHubMock } from "./github-mock";
 import { defaultShots, fakeManifest, fakeShot } from "./gallery-mock";
-import { handle } from "../lib/http";
+import { handle, safeNext } from "../lib/http";
 import { callbackRoute, deckRoute, healthRoute, loginRoute, logoutRoute, voteRoute, votesRoute } from "../lib/routes";
 import { CACHE_MS, forgetGallery, gallery } from "../lib/gallery";
 import { one } from "../lib/db";
@@ -262,4 +262,14 @@ test("one more image: a new scene in a new run lands in the deck", async () => {
   assert.equal((await deckOf(cookie)).cards.length, 13);
   mock.setManifest(fakeManifest(defaultShots()));
   forgetGallery();
+});
+
+test("redirect targets: control characters and backslashes anywhere fall back (no open redirect)", () => {
+  // Browsers strip tabs and newlines from a Location and read "\\" as "/".
+  const decoded = new URLSearchParams("next=/%09/evil.example").get("next");
+  assert.equal(decoded, "/\t/evil.example");
+  for (const bad of ["/\t/evil.example", "/\t\\evil.example", decoded, "/\n/evil.example", "/\r\n/evil.example", "/\u0000/evil.example", "/\u001f/x", "/\u007f/x", "/a\\b", "/ok/\t", "//evil.example", "/\\evil.example", "https://evil.example", decodeURIComponent("/%09/"), decodeURIComponent("/%09%5Cevil.example")]) {
+    assert.equal(safeNext(bad), "/", JSON.stringify(bad));
+  }
+  for (const ok of ["/", "/mine", "/submit?restore=1", "/a/b?x=1&y=%2F#top", "/de/%C3%BCber"]) assert.equal(safeNext(ok), ok);
 });

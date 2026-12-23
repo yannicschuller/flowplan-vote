@@ -170,6 +170,10 @@ Every vote that counts (not dismissed; fields as in `/votes`, newest first) as a
 - CSRF: every writing request must carry an `Origin` (or, without it, a `Referer`) equal to the origin of `VOTE_URL`, else 403; plus SameSite=Lax.
 - A strict Content Security Policy (`proxy.ts`): scripts only with the per-request nonce (`strict-dynamic`), styles only from the stylesheet, no inline scripts or style attributes, images only from this site and the gallery, no framing.
 
+## Preview images
+
+The image messengers show for a shared link, one per language: `/share-image/de.png` and `/share-image/en.png`, drawn during the build (texts in `lib/site-share-image.ts`; raise its `?v=` with every change). `lib/share-image.tsx` and `assets/share/` (the fonts) are the same in every Flowplan site.
+
 ## Environment variables
 
 | Variable | Required | Meaning |

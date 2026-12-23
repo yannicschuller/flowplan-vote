@@ -3,17 +3,20 @@ import "./globals.css";
 import { pageLocale } from "@/lib/page";
 import { config } from "@/lib/config";
 import { translate } from "@/lib/i18n";
+import { shareMetadata } from "@/lib/site-share-image";
 import { LocaleProvider } from "@/components/i18n";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = translate(await pageLocale());
+  const locale = await pageLocale();
+  const t = translate(locale);
   return {
     metadataBase: new URL(config.publicUrl()),
     title: { default: "Flowplan Vote", template: "%s · Flowplan Vote" },
     description: t("Die nächtliche UI-Galerie von Flowplan bewerten – 👍, 👎 oder überspringen.", "Vote on Flowplan's nightly UI gallery – 👍, 👎 or skip."),
     applicationName: "Flowplan Vote",
+    ...shareMetadata(locale),
     icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
     robots: { index: false, follow: false },
   };

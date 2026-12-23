@@ -17,6 +17,8 @@ const config: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   serverExternalPackages: ["node:sqlite"],
+  // The fonts of the preview images, read when one is drawn (lib/share-image.tsx).
+  outputFileTracingIncludes: { "/**": ["./assets/share/*"] },
   turbopack: { root: process.cwd() },
   ...(process.env.VOTE_DIST_DIR ? { distDir: process.env.TRANSLATE_DIST_DIR } : {}),
   async headers() {
